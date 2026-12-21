@@ -1,7 +1,8 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System.Collections.Generic;
+using static UnityEngine.GraphicsBuffer;
 
 [Serializable] public enum WeaponType
 { 
@@ -31,8 +32,21 @@ public class Weapon : MonoBehaviour
             _nextAttackTime = Time.time + _cooldown;
         }
     }
-
+    
     private void Attack()
+    {
+        switch (_weaponType)
+        {
+            case WeaponType.Melee:
+                MeleeAttack();
+                break;
+            case WeaponType.Range:
+                RangeAttack();
+                break;
+        }
+    }
+        
+    private void MeleeAttack()
     {
         Vector3 point = _attackPoint ? _attackPoint.position : transform.position;
         Collider[] hits = Physics.OverlapSphere(point, _attackRange, _enemyLayers);
@@ -43,12 +57,34 @@ public class Weapon : MonoBehaviour
 
             if (target != null && _hitTargetsThisSwing.Add(target))
             {
-                target._health.TakeDamage(_damage, out float _targetHP);
-                if (_targetHP == 0)
-                {
-                    Destroy(target, 1f);
-                }
+                _hitTargetsThisSwing.Clear();
+                DealDamage(target);
             }
+        }
+    }
+
+    private void RangeAttack()
+    {
+        Vector3 attackPoint = _attackPoint ? _attackPoint.position : transform.position;
+        Vector3 direction = _attackPoint ? _attackPoint.forward : transform.forward;
+
+        if (Physics.Raycast(attackPoint, direction, out RaycastHit hit, _attackRange, _enemyLayers))
+        {
+            Enemy target = hit.collider.GetComponent<Enemy>();
+            if (target != null)
+            {
+                DealDamage(target);
+            }
+        }
+    }
+
+    private void DealDamage(Enemy target)
+    {
+        target._health.TakeDamage(_damage, out float _targetHp);
+
+        if (_targetHp == 0)
+        {
+            Destroy(target.gameObject, 2f);
         }
     }
 }
