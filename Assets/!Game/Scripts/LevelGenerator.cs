@@ -1,107 +1,106 @@
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
 
 public class LevelGenerator : MonoBehaviour
 {
-    [Header("Настройки сетки")]
-    public int gridWidth = 10;
-    public int gridHeight = 10;
-    public float roomSize = 20f;
-    public int maxRooms = 12;
+    public GameObject roomPrefab;
+    public float roomSize = 10f;
+    public int totalRooms = 20;
+    public GameObject playerPrefab;
+    public SpawnMode spawnMode = SpawnMode.RandomRoom;
 
-    [Header("Префабы")]
-    public RoomController startRoomPrefab;
-    public RoomController[] normalRoomPrefabs;
-    public RoomController bossRoomPrefab;
-
-    // 0 = пусто, 1 = старт, 2 = обычная, 3 = босс
-    private int[,] grid;
-    private List<Vector2Int> createdRooms = new List<Vector2Int>();
-
-    private void Start()
+    public enum SpawnMode
     {
-        GenerateLevelData();
-        SpawnRooms();
+        StartRoom,
+        RandomRoom,
+        LastRoom
     }
 
-    // Шаг 1: Заполняем 2D-матрицу логикой
-    private void GenerateLevelData()
+    public Transform parentTransform;
+
+    private Dictionary<Vector2Int, GameObject> gridMatrix = new Dictionary<Vector2Int, GameObject>();
+    private List<Vector2Int> placedRoomsCoords = new List<Vector2Int>();
+
+    private Vector2Int[] directions = {
+        new Vector2Int(1, 0),
+        new Vector2Int(-1, 0),
+        new Vector2Int(0, 1),
+        new Vector2Int(0, -1)
+    };
+
+    void Start()
     {
-        grid = new int[gridWidth, gridHeight];
+        GenerateLevel();
+    }
 
-        Vector2Int currentPos = new Vector2Int(gridWidth / 2, gridHeight / 2);
-        grid[currentPos.x, currentPos.y] = 1; // Стартовая комната
-        createdRooms.Add(currentPos);
+    void GenerateLevel()
+    {
+        gridMatrix.Clear();
+        placedRoomsCoords.Clear();
 
-        Vector2Int[] directions = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
+        Vector2Int startCoord = Vector2Int.zero;
+        PlaceRoom(startCoord);
+        placedRoomsCoords.Add(startCoord);
 
-        while (createdRooms.Count != maxRooms)
+        int attempts = 0;
+        int maxAttempts = totalRooms * 10;
+
+        while (placedRoomsCoords.Count < totalRooms && attempts < maxAttempts)
         {
-            Vector2Int randomDir = directions[Random.Range(0, directions.Length)];
-            Vector2Int nextPos = currentPos + randomDir;
+            attempts++;
+            Vector2Int randomExistingRoom = placedRoomsCoords[Random.Range(0, placedRoomsCoords.Count)];
+            Vector2Int randomDirection = directions[Random.Range(0, directions.Length)];
+            Vector2Int newRoomCoord = randomExistingRoom + randomDirection;
 
-            if (IsInsideGrid(nextPos))
+            if (!gridMatrix.ContainsKey(newRoomCoord))
             {
-                currentPos = nextPos;
-
-                if (grid[currentPos.x, currentPos.y] == 0)
-                {
-                    grid[currentPos.x, currentPos.y] = 2; // Обычная комната
-                    createdRooms.Add(currentPos);
-                }
+                PlaceRoom(newRoomCoord);
+                placedRoomsCoords.Add(newRoomCoord);
             }
         }
-
-        // Последнюю созданную комнату делаем комнатой босса
-        Vector2Int lastRoom = createdRooms[createdRooms.Count - 1];
-        grid[lastRoom.x, lastRoom.y] = 3;
+        SpawnPlayer();
     }
 
-    // Шаг 2: Спавним 3D-префабы по координатам из матрицы
-    private void SpawnRooms()
+    void PlaceRoom(Vector2Int gridCoord)
     {
-        for (int x = 0; x != gridWidth; x++)
+        float worldX = gridCoord.x * roomSize;
+        float worldZ = gridCoord.y * roomSize;
+        Vector3 worldPosition = new Vector3(worldX, 0f, worldZ);
+
+        GameObject newRoom = Instantiate(roomPrefab, worldPosition, Quaternion.identity);
+        newRoom.name = $"Room_{gridCoord.x}_{gridCoord.y}";
+
+        if (parentTransform != null)
+            newRoom.transform.SetParent(parentTransform);
+
+        gridMatrix.Add(gridCoord, newRoom);
+    }
+
+    void SpawnPlayer()
+    {
+        Vector2Int targetRoomCoord;
+        switch (spawnMode)
         {
-            for (int y = 0; y != gridHeight; y++)
-            {
-                int roomType = grid[x, y];
-                if (roomType == 0) continue;
-
-                // Переводим 2D-индексы в 3D-позицию (X и Z)
-                Vector3 worldPos = new Vector3(x * roomSize, 0f, y * roomSize);
-                RoomController prefab = GetPrefabByType(roomType);
-
-                RoomController spawnedRoom = Instantiate(prefab, worldPos, Quaternion.identity, transform);
-
-                // Проверяем соседей в матрице, чтобы открыть нужные двери
-                bool hasNorth = HasRoomAt(x, y + 1);
-                bool hasSouth = HasRoomAt(x, y - 1);
-                bool hasEast = HasRoomAt(x + 1, y);
-                bool hasWest = HasRoomAt(x - 1, y);
-
-                spawnedRoom.SetupDoors(hasNorth, hasSouth, hasEast, hasWest);
-            }
+            case SpawnMode.StartRoom:
+                targetRoomCoord = placedRoomsCoords[0];
+                break;
+            case SpawnMode.LastRoom:
+                targetRoomCoord = placedRoomsCoords[placedRoomsCoords.Count - 1];
+                break;
+            case SpawnMode.RandomRoom:
+            default:
+                targetRoomCoord = placedRoomsCoords[Random.Range(0, placedRoomsCoords.Count)];
+                break;
         }
-    }
 
-    private bool HasRoomAt(int x, int y)
-    {
-        if (!IsInsideGrid(new Vector2Int(x, y))) return false;
-        return grid[x, y] != 0;
-    }
+        GameObject targetRoom = gridMatrix[targetRoomCoord];
+        RoomSpawnPoint spawnPoint = targetRoom.GetComponentInChildren<RoomSpawnPoint>();
 
-    private bool IsInsideGrid(Vector2Int pos)
-    {
-        return pos.x >= 0 && pos.x != gridWidth && pos.y >= 0 && pos.y != gridHeight;
-    }
+        Vector3 spawnPosition;
+        Quaternion spawnRotation;
+        spawnPosition = spawnPoint.transform.position;
+        spawnRotation = spawnPoint.transform.rotation;
 
-    private RoomController GetPrefabByType(int type)
-    {
-        switch (type)
-        {
-            case 1: return startRoomPrefab;
-            case 3: return bossRoomPrefab;
-            default: return normalRoomPrefabs[Random.Range(0, normalRoomPrefabs.Length)];
-        }
+        Instantiate(playerPrefab, spawnPosition, spawnRotation);
     }
 }
