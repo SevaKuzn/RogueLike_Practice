@@ -875,6 +875,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelGenerator
   roomPrefab: {fileID: 6982382575512064280, guid: 4947211a251c20e4882575272670cfd2, type: 3}
+  startRoomPrefab: {fileID: 8123931165575299988, guid: aac27805d0c65f740a0df4018c1fe0c1, type: 3}
   roomSize: 15
   totalRooms: 20
   playerPrefab: {fileID: 8102635941348146916, guid: 3fe8b5a273541f841bda0adb076cedd2, type: 3}

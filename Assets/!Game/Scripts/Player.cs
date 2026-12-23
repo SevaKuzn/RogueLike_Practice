@@ -7,17 +7,25 @@ public class Player : MonoBehaviour
     [SerializeField] private float moveSpeed = 6f;
     [SerializeField] private float jumpForce = 7f;
     [SerializeField] private float jumpCooldown = 0.3f;
+
     [SerializeField] private Transform cameraPivot;
     [SerializeField] private float mouseSensitivity = 0.15f;
     [SerializeField] private float minPitch = -80f;
     [SerializeField] private float maxPitch = 80f;
+
     [SerializeField] private InputActionReference moveAction;
     [SerializeField] private InputActionReference lookAction;
     [SerializeField] private InputActionReference jumpAction;
+    [SerializeField] private InputActionReference interactAction;
+
     [SerializeField] private Rigidbody _rigidBody;
     [SerializeField] private Transform groundCheck;
     [SerializeField] private float groundCheckRadius = 0.25f;
     [SerializeField] private LayerMask groundMask;
+
+    [SerializeField] private float interactDistance = 3f;
+    [SerializeField] private LayerMask interactableLayer;
+    [SerializeField] private Camera playerCamera;
 
     public Health _health;
     private float _pitch;
@@ -37,6 +45,8 @@ public class Player : MonoBehaviour
         _rigidBody.angularDamping = 0f;
         _rigidBody.useGravity = true;
         _rigidBody.collisionDetectionMode = CollisionDetectionMode.Continuous;
+
+        playerCamera = Camera.main;
     }
 
     private void OnEnable()
@@ -44,7 +54,10 @@ public class Player : MonoBehaviour
         moveAction.action.Enable();
         lookAction.action.Enable();
         jumpAction.action.Enable();
+        interactAction.action.Enable();
+
         jumpAction.action.performed += OnJump;
+        interactAction.action.performed += OnInteract;
     }
 
     private void OnDisable()
@@ -52,7 +65,10 @@ public class Player : MonoBehaviour
         moveAction.action.Disable();
         lookAction.action.Disable();
         jumpAction.action.Disable();
+        interactAction.action.Disable();
+
         jumpAction.action.performed -= OnJump;
+        interactAction.action.performed -= OnInteract;
     }
 
     private void Update()
@@ -84,6 +100,26 @@ public class Player : MonoBehaviour
         }
 
         _jumpRequested = true;
+    }
+
+    private void OnInteract(InputAction.CallbackContext context)
+    {
+        TryInteract();
+    }
+
+    private void TryInteract()
+    {
+        Ray ray = playerCamera.ScreenPointToRay(new Vector3(Screen.width / 2f, Screen.height / 2f, 0));
+
+        if (Physics.Raycast(ray, out RaycastHit hit, interactDistance, interactableLayer))
+        {
+            IInteractable interactable = hit.collider.GetComponent<IInteractable>();
+
+            if (interactable != null && interactable.CanInteract)
+            {
+                interactable.Interact(this);
+            }
+        }
     }
 
     private void HandleLook()
@@ -123,5 +159,12 @@ public class Player : MonoBehaviour
         {
             _jumpRequested = false;
         }
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.yellow;
+        Ray ray = playerCamera.ScreenPointToRay(new Vector3(Screen.width / 2f, Screen.height / 2f, 0));
+        Gizmos.DrawRay(ray.origin, ray.direction * interactDistance);
     }
 }

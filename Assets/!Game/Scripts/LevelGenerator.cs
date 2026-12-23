@@ -3,20 +3,22 @@ using UnityEngine;
 
 public class LevelGenerator : MonoBehaviour
 {
-    public GameObject roomPrefab;
-    public float roomSize = 10f;
-    public int totalRooms = 20;
-    public GameObject playerPrefab;
-    public SpawnMode spawnMode = SpawnMode.RandomRoom;
+    [SerializeField] private GameObject roomPrefab;
+    [SerializeField] private GameObject startRoomPrefab;
+    [SerializeField] private float roomSize = 10f;
+    [SerializeField] private int totalRooms = 20;
 
-    public enum SpawnMode
+    [SerializeField] private GameObject playerPrefab;
+    [SerializeField] private SpawnMode spawnMode = SpawnMode.RandomRoom;
+
+    private enum SpawnMode
     {
         StartRoom,
         RandomRoom,
         LastRoom
     }
 
-    public Transform parentTransform;
+    [SerializeField] private Transform parentTransform;
 
     private Dictionary<Vector2Int, GameObject> gridMatrix = new Dictionary<Vector2Int, GameObject>();
     private List<Vector2Int> placedRoomsCoords = new List<Vector2Int>();
@@ -39,7 +41,8 @@ public class LevelGenerator : MonoBehaviour
         placedRoomsCoords.Clear();
 
         Vector2Int startCoord = Vector2Int.zero;
-        PlaceRoom(startCoord);
+
+        PlaceRoom(startCoord, isStartRoom: true);
         placedRoomsCoords.Add(startCoord);
 
         int attempts = 0;
@@ -54,24 +57,35 @@ public class LevelGenerator : MonoBehaviour
 
             if (!gridMatrix.ContainsKey(newRoomCoord))
             {
-                PlaceRoom(newRoomCoord);
+                PlaceRoom(newRoomCoord, isStartRoom: false);
                 placedRoomsCoords.Add(newRoomCoord);
             }
         }
         SpawnPlayer();
     }
 
-    void PlaceRoom(Vector2Int gridCoord)
+    void PlaceRoom(Vector2Int gridCoord, bool isStartRoom)
     {
         float worldX = gridCoord.x * roomSize;
         float worldZ = gridCoord.y * roomSize;
         Vector3 worldPosition = new Vector3(worldX, 0f, worldZ);
 
-        GameObject newRoom = Instantiate(roomPrefab, worldPosition, Quaternion.identity);
-        newRoom.name = $"Room_{gridCoord.x}_{gridCoord.y}";
+        GameObject prefabToSpawn;
+        if (isStartRoom)
+        {
+            prefabToSpawn = startRoomPrefab;
+        }
+        else
+        {
+            prefabToSpawn = roomPrefab;
+        }
 
-        if (parentTransform != null)
-            newRoom.transform.SetParent(parentTransform);
+        GameObject newRoom = Instantiate(prefabToSpawn, worldPosition, Quaternion.identity);
+        newRoom.name = isStartRoom
+            ? $"StartRoom_{gridCoord.x}_{gridCoord.y}"
+            : $"Room_{gridCoord.x}_{gridCoord.y}";
+
+        newRoom.transform.SetParent(parentTransform);
 
         gridMatrix.Add(gridCoord, newRoom);
     }
@@ -98,6 +112,7 @@ public class LevelGenerator : MonoBehaviour
 
         Vector3 spawnPosition;
         Quaternion spawnRotation;
+
         spawnPosition = spawnPoint.transform.position;
         spawnRotation = spawnPoint.transform.rotation;
 
