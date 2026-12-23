@@ -459,9 +459,9 @@ GameObject:
   - component: {fileID: 5029738270629022486}
   - component: {fileID: 5299937320150990656}
   - component: {fileID: 4597095687960332735}
-  - component: {fileID: 6319040510133292308}
+  - component: {fileID: 361850704740004071}
   m_Layer: 6
-  m_Name: Door (2)
+  m_Name: DoorEast
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -560,7 +560,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &6319040510133292308
+--- !u!114 &361850704740004071
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1390,9 +1390,9 @@ GameObject:
   - component: {fileID: 6193619791753311377}
   - component: {fileID: 2853412754515948679}
   - component: {fileID: 5349849824721958328}
-  - component: {fileID: 5302616840812274069}
+  - component: {fileID: 8002286590069059277}
   m_Layer: 6
-  m_Name: Door (3)
+  m_Name: DoorWest
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1491,7 +1491,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &5302616840812274069
+--- !u!114 &8002286590069059277
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1968,9 +1968,9 @@ GameObject:
   - component: {fileID: 5319810990735831609}
   - component: {fileID: 1145633650155140968}
   - component: {fileID: 9196479139146110522}
-  - component: {fileID: 7934458942479738498}
+  - component: {fileID: 8439345857354318882}
   m_Layer: 6
-  m_Name: Door
+  m_Name: DoorSouth
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2069,7 +2069,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &7934458942479738498
+--- !u!114 &8439345857354318882
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2099,9 +2099,9 @@ GameObject:
   - component: {fileID: 2794549609778566522}
   - component: {fileID: 1756905587715306953}
   - component: {fileID: 3811447233424477683}
-  - component: {fileID: 746512818430348491}
+  - component: {fileID: 8709463162646207905}
   m_Layer: 6
-  m_Name: Door (1)
+  m_Name: DoorNorth
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2115,8 +2115,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7140774415920354272}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.0025, y: 1.828, z: 0.5}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.0024999937, y: 1.828, z: 0.5}
   m_LocalScale: {x: 0.14, y: 2.8, z: 0.01}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2200,7 +2200,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &746512818430348491
+--- !u!114 &8709463162646207905
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2677,6 +2677,7 @@ GameObject:
   - component: {fileID: 2745418765866865510}
   - component: {fileID: 5405232189423098322}
   - component: {fileID: 2890846269193673627}
+  - component: {fileID: 4891300017773473053}
   m_Layer: 0
   m_Name: StartRoom
   m_TagString: Untagged
@@ -2699,8 +2700,8 @@ Transform:
   m_Children:
   - {fileID: 6101803359715011934}
   - {fileID: 3316554664274939678}
-  - {fileID: 8911615097114537983}
   - {fileID: 8815672945104453416}
+  - {fileID: 8911615097114537983}
   - {fileID: 3220760892476987134}
   - {fileID: 1455592408154244842}
   - {fileID: 2210731673351459063}
@@ -2785,6 +2786,22 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4891300017773473053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8123931165575299988}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f70f99cf5929fbd469845c12480dfd97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Room
+  doorNorth: {fileID: 7140774415920354272}
+  doorSouth: {fileID: 7130514025084527112}
+  doorEast: {fileID: 1260528484026845939}
+  doorWest: {fileID: 6993990940154547931}
 --- !u!1 &9020842774394970485
 GameObject:
   m_ObjectHideFlags: 0

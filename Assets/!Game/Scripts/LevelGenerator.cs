@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -32,16 +33,15 @@ public class LevelGenerator : MonoBehaviour
 
     void Start()
     {
-        GenerateLevel();
+        StartCoroutine(GenerateLevelCoroutine());
     }
 
-    void GenerateLevel()
+    IEnumerator GenerateLevelCoroutine()
     {
         gridMatrix.Clear();
         placedRoomsCoords.Clear();
 
         Vector2Int startCoord = Vector2Int.zero;
-
         PlaceRoom(startCoord, isStartRoom: true);
         placedRoomsCoords.Add(startCoord);
 
@@ -61,7 +61,12 @@ public class LevelGenerator : MonoBehaviour
                 placedRoomsCoords.Add(newRoomCoord);
             }
         }
+
+        yield return new WaitForEndOfFrame();
+
+        ConfigureDoors();
         SpawnPlayer();
+
     }
 
     void PlaceRoom(Vector2Int gridCoord, bool isStartRoom)
@@ -70,24 +75,35 @@ public class LevelGenerator : MonoBehaviour
         float worldZ = gridCoord.y * roomSize;
         Vector3 worldPosition = new Vector3(worldX, 0f, worldZ);
 
-        GameObject prefabToSpawn;
-        if (isStartRoom)
-        {
-            prefabToSpawn = startRoomPrefab;
-        }
-        else
-        {
-            prefabToSpawn = roomPrefab;
-        }
+        GameObject prefabToSpawn = isStartRoom ? startRoomPrefab : roomPrefab;
 
         GameObject newRoom = Instantiate(prefabToSpawn, worldPosition, Quaternion.identity);
-        newRoom.name = isStartRoom
-            ? $"StartRoom_{gridCoord.x}_{gridCoord.y}"
-            : $"Room_{gridCoord.x}_{gridCoord.y}";
-
-        newRoom.transform.SetParent(parentTransform);
+        newRoom.name = isStartRoom ? $"StartRoom_{gridCoord.x}_{gridCoord.y}": $"Room_{gridCoord.x}_{gridCoord.y}";
 
         gridMatrix.Add(gridCoord, newRoom);
+    }
+
+    void ConfigureDoors()
+    {
+        foreach (var kvp in gridMatrix)
+        {
+            Vector2Int coord = kvp.Key;
+            GameObject roomObj = kvp.Value;
+
+            Room roomScript = roomObj.GetComponent<Room>();
+
+            bool hasNorth = gridMatrix.ContainsKey(coord + new Vector2Int(0, 1));
+            bool hasSouth = gridMatrix.ContainsKey(coord + new Vector2Int(0, -1));
+            bool hasEast = gridMatrix.ContainsKey(coord + new Vector2Int(1, 0));
+            bool hasWest = gridMatrix.ContainsKey(coord + new Vector2Int(-1, 0));
+
+            bool showNorth = true;
+            bool showSouth = !hasSouth;
+            bool showEast = true;
+            bool showWest = !hasWest;
+
+            roomScript.SetDoorsActive(showNorth, showSouth, showEast, showWest);
+        }
     }
 
     void SpawnPlayer()
@@ -110,12 +126,6 @@ public class LevelGenerator : MonoBehaviour
         GameObject targetRoom = gridMatrix[targetRoomCoord];
         RoomSpawnPoint spawnPoint = targetRoom.GetComponentInChildren<RoomSpawnPoint>();
 
-        Vector3 spawnPosition;
-        Quaternion spawnRotation;
-
-        spawnPosition = spawnPoint.transform.position;
-        spawnRotation = spawnPoint.transform.rotation;
-
-        Instantiate(playerPrefab, spawnPosition, spawnRotation);
+        Instantiate(playerPrefab, spawnPoint.transform.position, spawnPoint.transform.rotation);
     }
 }
