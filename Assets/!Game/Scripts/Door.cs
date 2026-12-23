@@ -7,7 +7,6 @@ public class Door : MonoBehaviour, IInteractable
 
     [SerializeField] private float _openAngle;
     [SerializeField] private float _openSpeed;
-
     public bool CanInteract => _isOpenable;
 
     private Quaternion _closedRotation;
@@ -24,7 +23,6 @@ public class Door : MonoBehaviour, IInteractable
 
     void Update()
     {
-        //DebugRay();
         if (_isOpen)
         {
             transform.rotation = Quaternion.Slerp(transform.rotation, _openRotation, Time.deltaTime * _openSpeed);

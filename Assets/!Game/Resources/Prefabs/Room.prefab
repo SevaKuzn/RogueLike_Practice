@@ -12,9 +12,8 @@ GameObject:
   - component: {fileID: 8323283551224611935}
   - component: {fileID: 451127346370296137}
   - component: {fileID: 1067259611443932620}
-  - component: {fileID: 6098684290645888288}
   m_Layer: 6
-  m_Name: Door (1)
+  m_Name: DoorNorth
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -29,10 +28,11 @@ Transform:
   m_GameObject: {fileID: 534516785942433523}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.0025, y: 1.828, z: 0.5}
+  m_LocalPosition: {x: 0, y: 1.828, z: 0.5}
   m_LocalScale: {x: 0.14, y: 2.8, z: 0.01}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 6586945366353178946}
   m_Father: {fileID: 168314775206720957}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &8323283551224611935
@@ -113,24 +113,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &6098684290645888288
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 534516785942433523}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8fbc7b34bb13dec4b92260ae3c87c5ec, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Door
-  _layerMask:
-    serializedVersion: 2
-    m_Bits: 128
-  _maxDistance: 15
-  _openAngle: 90
-  _openSpeed: 3
 --- !u!1 &1088427944540728228
 GameObject:
   m_ObjectHideFlags: 0
@@ -143,9 +125,8 @@ GameObject:
   - component: {fileID: 3433353453114711773}
   - component: {fileID: 3373284915860914552}
   - component: {fileID: 3635297927305177361}
-  - component: {fileID: 7297861800320053877}
   m_Layer: 6
-  m_Name: Door (2)
+  m_Name: DoorEast
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -163,7 +144,8 @@ Transform:
   m_LocalPosition: {x: 0.5, y: 1.828, z: 0}
   m_LocalScale: {x: 0.14, y: 2.8, z: 0.01}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 3606591126128520393}
   m_Father: {fileID: 168314775206720957}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!33 &3433353453114711773
@@ -244,24 +226,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &7297861800320053877
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1088427944540728228}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8fbc7b34bb13dec4b92260ae3c87c5ec, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Door
-  _layerMask:
-    serializedVersion: 2
-    m_Bits: 128
-  _maxDistance: 15
-  _openAngle: 90
-  _openSpeed: 3
 --- !u!1 &1282866485234540307
 GameObject:
   m_ObjectHideFlags: 0
@@ -374,6 +338,56 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &3797452343897066551
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8772370106796492609}
+  - component: {fileID: 8887821127009094992}
+  m_Layer: 6
+  m_Name: DoorHingle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8772370106796492609
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3797452343897066551}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.5, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2528241812138243997}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8887821127009094992
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3797452343897066551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fbc7b34bb13dec4b92260ae3c87c5ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Door
+  _layerMask:
+    serializedVersion: 2
+    m_Bits: 128
+  _maxDistance: 15
+  _openAngle: 90
+  _openSpeed: 3
 --- !u!1 &4624090786305135117
 GameObject:
   m_ObjectHideFlags: 0
@@ -386,9 +400,8 @@ GameObject:
   - component: {fileID: 5660904428063452915}
   - component: {fileID: 7324856289640125846}
   - component: {fileID: 2657166524759579513}
-  - component: {fileID: 2075920092280190457}
   m_Layer: 6
-  m_Name: Door (3)
+  m_Name: DoorWest
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -406,7 +419,8 @@ Transform:
   m_LocalPosition: {x: -0.5, y: 1.828, z: 0}
   m_LocalScale: {x: 0.14, y: 2.8, z: 0.01}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 6820801784050592746}
   m_Father: {fileID: 168314775206720957}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
 --- !u!33 &5660904428063452915
@@ -487,24 +501,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &2075920092280190457
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4624090786305135117}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8fbc7b34bb13dec4b92260ae3c87c5ec, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Door
-  _layerMask:
-    serializedVersion: 2
-    m_Bits: 128
-  _maxDistance: 15
-  _openAngle: 90
-  _openSpeed: 3
 --- !u!1 &4658482298304490868
 GameObject:
   m_ObjectHideFlags: 0
@@ -617,6 +613,56 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &5264618108045368476
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3606591126128520393}
+  - component: {fileID: 9096855972778386408}
+  m_Layer: 6
+  m_Name: DoorHingle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3606591126128520393
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5264618108045368476}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.5, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1399378040837703720}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9096855972778386408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5264618108045368476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fbc7b34bb13dec4b92260ae3c87c5ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Door
+  _layerMask:
+    serializedVersion: 2
+    m_Bits: 128
+  _maxDistance: 15
+  _openAngle: 90
+  _openSpeed: 3
 --- !u!1 &6298996071610230015
 GameObject:
   m_ObjectHideFlags: 0
@@ -758,6 +804,7 @@ GameObject:
   - component: {fileID: 2391250681682622015}
   - component: {fileID: 8586450068632545565}
   - component: {fileID: 8386574371602412489}
+  - component: {fileID: 263737372588462077}
   m_Layer: 0
   m_Name: Room
   m_TagString: Untagged
@@ -780,10 +827,10 @@ Transform:
   m_Children:
   - {fileID: 4199386032980001406}
   - {fileID: 4091271441148554935}
-  - {fileID: 2528241812138243997}
   - {fileID: 7983883205698200986}
-  - {fileID: 1399378040837703720}
+  - {fileID: 2528241812138243997}
   - {fileID: 9139953609781522903}
+  - {fileID: 1399378040837703720}
   - {fileID: 4940764438405747256}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -865,6 +912,72 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &263737372588462077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6982382575512064280}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f70f99cf5929fbd469845c12480dfd97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Room
+  doorNorth: {fileID: 534516785942433523}
+  doorSouth: {fileID: 8465993145085636151}
+  doorEast: {fileID: 1088427944540728228}
+  doorWest: {fileID: 4624090786305135117}
+--- !u!1 &7441727304493909143
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6820801784050592746}
+  - component: {fileID: 5233255274665623437}
+  m_Layer: 6
+  m_Name: DoorHingle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6820801784050592746
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7441727304493909143}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.5, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9139953609781522903}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5233255274665623437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7441727304493909143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fbc7b34bb13dec4b92260ae3c87c5ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Door
+  _layerMask:
+    serializedVersion: 2
+    m_Bits: 128
+  _maxDistance: 15
+  _openAngle: 90
+  _openSpeed: 3
 --- !u!1 &8299656570867135333
 GameObject:
   m_ObjectHideFlags: 0
@@ -1324,9 +1437,8 @@ GameObject:
   - component: {fileID: 8274466950948261537}
   - component: {fileID: 507412419455424843}
   - component: {fileID: 7835607521409576630}
-  - component: {fileID: 7832303011496750210}
   m_Layer: 6
-  m_Name: Door
+  m_Name: DoorSouth
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1341,10 +1453,11 @@ Transform:
   m_GameObject: {fileID: 8465993145085636151}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: -0.0025, y: 1.828, z: -0.5}
+  m_LocalPosition: {x: 0, y: 1.828, z: -0.5}
   m_LocalScale: {x: 0.14, y: 2.8, z: 0.01}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 8772370106796492609}
   m_Father: {fileID: 168314775206720957}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!33 &8274466950948261537
@@ -1425,24 +1538,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &7832303011496750210
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8465993145085636151}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8fbc7b34bb13dec4b92260ae3c87c5ec, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Door
-  _layerMask:
-    serializedVersion: 2
-    m_Bits: 128
-  _maxDistance: 15
-  _openAngle: 90
-  _openSpeed: 3
 --- !u!1 &8567173634965416232
 GameObject:
   m_ObjectHideFlags: 0
@@ -2337,6 +2432,56 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!1 &8868133426396479009
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6586945366353178946}
+  - component: {fileID: 2883835978423829148}
+  m_Layer: 6
+  m_Name: DoorHingle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6586945366353178946
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8868133426396479009}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.5, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7983883205698200986}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2883835978423829148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8868133426396479009}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fbc7b34bb13dec4b92260ae3c87c5ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Door
+  _layerMask:
+    serializedVersion: 2
+    m_Bits: 128
+  _maxDistance: 15
+  _openAngle: 90
+  _openSpeed: 3
 --- !u!1 &9038553715231251040
 GameObject:
   m_ObjectHideFlags: 0
