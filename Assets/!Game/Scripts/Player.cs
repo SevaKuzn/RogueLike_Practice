@@ -3,31 +3,41 @@ using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
+    [Header("Здоровье и движение")]
     [SerializeField] private float _maxHealth = 100f;
     [SerializeField] private float moveSpeed = 6f;
     [SerializeField] private float jumpForce = 7f;
     [SerializeField] private float jumpCooldown = 0.3f;
 
+    [Header("Камера")]
     [SerializeField] private Transform cameraPivot;
     [SerializeField] private float mouseSensitivity = 0.15f;
     [SerializeField] private float minPitch = -80f;
     [SerializeField] private float maxPitch = 80f;
 
+    [Header("Input Actions")]
     [SerializeField] private InputActionReference moveAction;
     [SerializeField] private InputActionReference lookAction;
     [SerializeField] private InputActionReference jumpAction;
     [SerializeField] private InputActionReference interactAction;
 
+    [Header("Физика")]
     [SerializeField] private Rigidbody _rigidBody;
     [SerializeField] private Transform groundCheck;
     [SerializeField] private float groundCheckRadius = 0.25f;
     [SerializeField] private LayerMask groundMask;
 
+    [Header("Взаимодействие")]
     [SerializeField] private float interactDistance = 3f;
     [SerializeField] private LayerMask interactableLayer;
     [SerializeField] private Camera playerCamera;
 
+    [Header("Инвентарь")]
+    [SerializeField] private int _maxArrows = 50;
+
     public Health _health;
+    public int Arrows { get; private set; } = 0; // НОВОЕ: количество стрел
+
     private float _pitch;
     private bool _isGrounded;
     private bool _jumpRequested;
@@ -159,6 +169,28 @@ public class Player : MonoBehaviour
         {
             _jumpRequested = false;
         }
+    }
+
+    // НОВЫЕ МЕТОДЫ для получения бонусов от предметов
+    public void AddHealth(float amount)
+    {
+        _health.HealHealth(amount);
+    }
+
+    public void AddArrows(int amount)
+    {
+        Arrows = Mathf.Min(Arrows + amount, _maxArrows);
+        Debug.Log($"Игрок получил +{amount} стрел. Всего стрел: {Arrows}/{_maxArrows}");
+    }
+
+    public bool UseArrow()
+    {
+        if (Arrows > 0)
+        {
+            Arrows--;
+            return true;
+        }
+        return false;
     }
 
     private void OnDrawGizmosSelected()

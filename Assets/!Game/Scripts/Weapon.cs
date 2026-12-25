@@ -3,11 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[Serializable] public enum WeaponType
-{ 
-    Melee, 
-    Range 
-};
+[Serializable]
+public enum WeaponType
+{
+    Melee,
+    Range
+}
 
 public class Weapon : MonoBehaviour
 {
@@ -22,6 +23,12 @@ public class Weapon : MonoBehaviour
 
     private readonly HashSet<Enemy> _hitTargetsThisSwing = new();
     private float _nextAttackTime;
+    private Player _player;
+
+    private void Start()
+    {
+        _player = GetComponentInParent<Player>();
+    }
 
     void Update()
     {
@@ -31,7 +38,7 @@ public class Weapon : MonoBehaviour
             _nextAttackTime = Time.time + _cooldown;
         }
     }
-    
+
     private void Attack()
     {
         switch (_weaponType)
@@ -44,7 +51,7 @@ public class Weapon : MonoBehaviour
                 break;
         }
     }
-        
+
     private void MeleeAttack()
     {
         Vector3 point = _attackPoint ? _attackPoint.position : transform.position;
@@ -64,6 +71,12 @@ public class Weapon : MonoBehaviour
 
     private void RangeAttack()
     {
+        if (!_player.UseArrow())
+        {
+            Debug.Log("Нет стрел!");
+            return;
+        }
+
         Vector3 attackPoint = _attackPoint ? _attackPoint.position : transform.position;
         Vector3 direction = _attackPoint ? _attackPoint.forward : transform.forward;
 
@@ -83,7 +96,7 @@ public class Weapon : MonoBehaviour
 
         if (_targetHp == 0)
         {
-            Destroy(target.gameObject, 2f);
+            Destroy(target.gameObject);
         }
     }
 }

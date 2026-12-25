@@ -30,4 +30,20 @@ public class Health
         }
         Debug.Log($"Текущее здоровье {_currentHealth}");
     }
+
+    public void HealHealth(float heal)
+    {
+        if (_currentHealth == 0)
+        {
+            return;
+        }
+        if ((_currentHealth + heal) >= _maxHealth)
+        {
+            _currentHealth = _maxHealth;
+        }
+        else
+        {
+            _currentHealth += heal;
+        }
+    }
 }

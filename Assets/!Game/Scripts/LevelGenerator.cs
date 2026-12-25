@@ -4,11 +4,20 @@ using UnityEngine;
 
 public class LevelGenerator : MonoBehaviour
 {
+    [Header("Префабы комнат")]
     [SerializeField] private GameObject roomPrefab;
     [SerializeField] private GameObject startRoomPrefab;
+    [SerializeField] private GameObject enemyRoomPrefab; // НОВОЕ: префаб вражеской комнаты
+
+    [Header("Настройки генерации")]
     [SerializeField] private float roomSize = 10f;
     [SerializeField] private int totalRooms = 20;
 
+    [Header("Настройки вражеских комнат")]
+    [SerializeField] private int enemyRoomCount = 3;     // Сколько вражеских комнат генерировать
+    [SerializeField] private float enemyRoomChance = 0.3f; // Шанс (0-1), если count = 0
+
+    [Header("Игрок")]
     [SerializeField] private GameObject playerPrefab;
     [SerializeField] private SpawnMode spawnMode = SpawnMode.RandomRoom;
 
@@ -42,7 +51,7 @@ public class LevelGenerator : MonoBehaviour
         placedRoomsCoords.Clear();
 
         Vector2Int startCoord = Vector2Int.zero;
-        PlaceRoom(startCoord, isStartRoom: true);
+        PlaceRoom(startCoord, RoomType.Start);
         placedRoomsCoords.Add(startCoord);
 
         int attempts = 0;
@@ -57,30 +66,99 @@ public class LevelGenerator : MonoBehaviour
 
             if (!gridMatrix.ContainsKey(newRoomCoord))
             {
-                PlaceRoom(newRoomCoord, isStartRoom: false);
+                PlaceRoom(newRoomCoord, RoomType.Normal);
                 placedRoomsCoords.Add(newRoomCoord);
             }
         }
+
+        // НОВОЕ: Превращаем некоторые обычные комнаты во вражеские
+        ConvertRoomsToEnemyRooms();
 
         yield return new WaitForEndOfFrame();
 
         ConfigureDoors();
         SpawnPlayer();
-
     }
 
-    void PlaceRoom(Vector2Int gridCoord, bool isStartRoom)
+    private enum RoomType { Start, Normal, Enemy }
+
+    void PlaceRoom(Vector2Int gridCoord, RoomType type)
     {
         float worldX = gridCoord.x * roomSize;
         float worldZ = gridCoord.y * roomSize;
         Vector3 worldPosition = new Vector3(worldX, 0f, worldZ);
 
-        GameObject prefabToSpawn = isStartRoom ? startRoomPrefab : roomPrefab;
+        GameObject prefabToSpawn;
+        switch (type)
+        {
+            case RoomType.Start:
+                prefabToSpawn = startRoomPrefab;
+                break;
+            case RoomType.Enemy:
+                prefabToSpawn = enemyRoomPrefab;
+                break;
+            default:
+                prefabToSpawn = roomPrefab;
+                break;
+        }
 
         GameObject newRoom = Instantiate(prefabToSpawn, worldPosition, Quaternion.identity);
-        newRoom.name = isStartRoom ? $"StartRoom_{gridCoord.x}_{gridCoord.y}": $"Room_{gridCoord.x}_{gridCoord.y}";
+        newRoom.name = $"{type}_{gridCoord.x}_{gridCoord.y}";
+
+        if (parentTransform != null)
+            newRoom.transform.SetParent(parentTransform);
 
         gridMatrix.Add(gridCoord, newRoom);
+    }
+
+    // НОВЫЙ МЕТОД: выбирает случайные комнаты и заменяет их на вражеские
+    private void ConvertRoomsToEnemyRooms()
+    {
+        if (enemyRoomPrefab == null)
+        {
+            Debug.LogWarning("enemyRoomPrefab не назначен! Вражеские комнаты не будут созданы.");
+            return;
+        }
+
+        // Собираем координаты всех НЕ стартовых комнат
+        List<Vector2Int> candidates = new List<Vector2Int>();
+        foreach (var coord in placedRoomsCoords)
+        {
+            if (coord != Vector2Int.zero) // Не трогаем стартовую
+                candidates.Add(coord);
+        }
+
+        // Перемешиваем список
+        for (int i = 0; i < candidates.Count; i++)
+        {
+            int randomIndex = Random.Range(i, candidates.Count);
+            Vector2Int temp = candidates[i];
+            candidates[i] = candidates[randomIndex];
+            candidates[randomIndex] = temp;
+        }
+
+        // Определяем количество вражеских комнат
+        int count = enemyRoomCount > 0
+            ? enemyRoomCount
+            : Mathf.FloorToInt(candidates.Count * enemyRoomChance);
+
+        count = Mathf.Min(count, candidates.Count);
+
+        // Заменяем выбранные комнаты
+        for (int i = 0; i < count; i++)
+        {
+            Vector2Int coord = candidates[i];
+
+            // Удаляем старую обычную комнату
+            GameObject oldRoom = gridMatrix[coord];
+            Destroy(oldRoom);
+            gridMatrix.Remove(coord);
+
+            // Создаем новую вражескую комнату на том же месте
+            PlaceRoom(coord, RoomType.Enemy);
+        }
+
+        Debug.Log($"Создано вражеских комнат: {count}");
     }
 
     void ConfigureDoors()
@@ -91,6 +169,7 @@ public class LevelGenerator : MonoBehaviour
             GameObject roomObj = kvp.Value;
 
             Room roomScript = roomObj.GetComponent<Room>();
+            if (roomScript == null) continue;
 
             bool hasNorth = gridMatrix.ContainsKey(coord + new Vector2Int(0, 1));
             bool hasSouth = gridMatrix.ContainsKey(coord + new Vector2Int(0, -1));
