@@ -1,3 +1,4 @@
+using System.Net;
 using UnityEngine;
 
 public class Door : MonoBehaviour, IInteractable
@@ -31,6 +32,7 @@ public class Door : MonoBehaviour, IInteractable
         {
             transform.rotation = Quaternion.Slerp(transform.rotation, _closedRotation, Time.deltaTime * _openSpeed);
         }
+        DebugRay();
     }
 
     public void Interact(Player player)
@@ -59,6 +61,21 @@ public class Door : MonoBehaviour, IInteractable
         else
         {
             _isOpenable = false;
+            Debug.DrawRay(ray.origin, ray.direction * _maxDistance, UnityEngine.Color.red);
+        }
+    }
+
+    private void DebugRay()
+    {
+        Ray ray = new Ray(transform.position, transform.forward);
+        Vector3 endPoint = transform.position + transform.forward * _maxDistance;
+        if (Physics.Raycast(ray, out RaycastHit hit, _maxDistance, _layerMask))
+        {
+            endPoint = hit.point;
+            Debug.DrawLine(ray.origin, hit.point, UnityEngine.Color.green);
+        }
+        else
+        {
             Debug.DrawRay(ray.origin, ray.direction * _maxDistance, UnityEngine.Color.red);
         }
     }
