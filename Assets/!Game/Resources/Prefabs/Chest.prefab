@@ -51,17 +51,12 @@ MonoBehaviour:
   itemPrefabs:
   - {fileID: 7488522772055756377, guid: ef8a515fcae2ed044af6e3b496fbf11a, type: 3}
   - {fileID: 4332001008508862195, guid: d83fac6bc7fec9248b72ec8455cf04f5, type: 3}
+  - {fileID: 5323547204414622536, guid: f9bba9c560909d84ea23ff649abb3b71, type: 3}
   _minItems: 2
-  _maxItems: 6
+  _maxItems: 8
   _spawnRadius: 2.5
   _spawnHeight: 0
   _activationDistance: 2
-  _lid: {fileID: 2690153677265922408}
-  _openAngle: -110
-  _openSpeed: 3
-  _hingeOffset: {x: 0, y: 0, z: -0.4}
-  _openSound: {fileID: 0}
-  _soundVolume: 1
 --- !u!1 &831530710690864853
 GameObject:
   m_ObjectHideFlags: 0

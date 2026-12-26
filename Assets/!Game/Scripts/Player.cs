@@ -1,47 +1,46 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+using TMPro;
 
 public class Player : MonoBehaviour
 {
-    [Header("Здоровье и движение")]
-    [SerializeField] private float _maxHealth = 100f;
+    [SerializeField] public float _maxHealth = 100f;
     [SerializeField] private float moveSpeed = 6f;
     [SerializeField] private float jumpForce = 7f;
     [SerializeField] private float jumpCooldown = 0.3f;
 
-    [Header("Камера")]
     [SerializeField] private Transform cameraPivot;
     [SerializeField] private float mouseSensitivity = 0.15f;
     [SerializeField] private float minPitch = -80f;
     [SerializeField] private float maxPitch = 80f;
 
-    [Header("Input Actions")]
     [SerializeField] private InputActionReference moveAction;
     [SerializeField] private InputActionReference lookAction;
     [SerializeField] private InputActionReference jumpAction;
     [SerializeField] private InputActionReference interactAction;
 
-    [Header("Физика")]
     [SerializeField] private Rigidbody _rigidBody;
     [SerializeField] private Transform groundCheck;
     [SerializeField] private float groundCheckRadius = 0.25f;
     [SerializeField] private LayerMask groundMask;
 
-    [Header("Взаимодействие")]
     [SerializeField] private float interactDistance = 3f;
     [SerializeField] private LayerMask interactableLayer;
     [SerializeField] private Camera playerCamera;
 
-    [Header("Инвентарь")]
     [SerializeField] private int _maxArrows = 50;
 
-    public Health _health;
-    public int Arrows { get; private set; } = 0; // НОВОЕ: количество стрел
+    [SerializeField] private float _respawnDelay = 2f;
+    [SerializeField] private TextMeshProUGUI _healthText;
 
+    public Health _health;
+    public int Arrows { get; private set; } = 0;
     private float _pitch;
     private bool _isGrounded;
     private bool _jumpRequested;
     private float _lastJumpTime;
+    private bool _isDead = false;
 
     private void Start()
     {
@@ -57,6 +56,12 @@ public class Player : MonoBehaviour
         _rigidBody.collisionDetectionMode = CollisionDetectionMode.Continuous;
 
         playerCamera = Camera.main;
+
+        if (_healthText == null)
+        {
+            GameObject healthObj = GameObject.Find("HealthText");
+            _healthText = healthObj.GetComponent<TextMeshProUGUI>();
+        }
     }
 
     private void OnEnable()
@@ -83,13 +88,43 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
+        _healthText.text = $"Health: {_health.CurrentHealth}";
+        CheckDeath();
+
+        if (_isDead) return;
+
         HandleLook();
         CheckGround();
     }
 
     private void FixedUpdate()
     {
+        if (_isDead) return;
+
         HandleMove();
+    }
+    private void CheckDeath()
+    {
+        if (_isDead) return;
+    }
+
+    private void Die()
+    {
+        _isDead = true;
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        _rigidBody.isKinematic = true;
+        GetComponent<Collider>().enabled = false;
+
+        Invoke(nameof(RestartGame), _respawnDelay);
+    }
+
+    private void RestartGame()
+    {
+        Scene currentScene = SceneManager.GetActiveScene();
+        SceneManager.LoadScene(currentScene.buildIndex);
     }
 
     private void CheckGround()
@@ -104,6 +139,8 @@ public class Player : MonoBehaviour
 
     private void OnJump(InputAction.CallbackContext context)
     {
+        if (_isDead) return;
+
         if (Time.time - _lastJumpTime < jumpCooldown)
         {
             return;
@@ -114,6 +151,8 @@ public class Player : MonoBehaviour
 
     private void OnInteract(InputAction.CallbackContext context)
     {
+        if (_isDead) return;
+
         TryInteract();
     }
 
@@ -170,21 +209,26 @@ public class Player : MonoBehaviour
             _jumpRequested = false;
         }
     }
-
-    // НОВЫЕ МЕТОДЫ для получения бонусов от предметов
     public void AddHealth(float amount)
     {
+        if (_isDead) return;
+        
         _health.HealHealth(amount);
+        Debug.Log($"Игрок получил +{amount}");
     }
 
     public void AddArrows(int amount)
     {
+        if (_isDead) return;
+
         Arrows = Mathf.Min(Arrows + amount, _maxArrows);
         Debug.Log($"Игрок получил +{amount} стрел. Всего стрел: {Arrows}/{_maxArrows}");
     }
 
     public bool UseArrow()
     {
+        if (_isDead) return false;
+
         if (Arrows > 0)
         {
             Arrows--;

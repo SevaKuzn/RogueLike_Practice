@@ -4,13 +4,8 @@ public class Door : MonoBehaviour, IInteractable
 {
     [SerializeField] private LayerMask _layerMask;
     [SerializeField] private float _maxDistance;
-
-    [Header("Настройки открытия")]
-    [SerializeField] private float _openAngle = -90f; // Отрицательный = внутрь (при петлях справа)
+    [SerializeField] private float _openAngle = -90f;
     [SerializeField] private float _openSpeed = 5f;
-
-    [Header("Настройки петель")]
-    [Tooltip("Смещение точки петель. Для петель СПРАВА (если смотреть на дверь лицом) используйте положительный X")]
     [SerializeField] private Vector3 _hingeOffset = new Vector3(0.5f, 0f, 0f);
 
     private Quaternion _closedRotation;
@@ -58,7 +53,6 @@ public class Door : MonoBehaviour, IInteractable
     {
         if (_isLocked)
         {
-            Debug.Log("Дверь заперта! Сначала устраните угрозу в комнате.");
             return;
         }
 
@@ -110,26 +104,21 @@ public class Door : MonoBehaviour, IInteractable
 
     private void OnDrawGizmosSelected()
     {
-        // 1. Точка петель (жёлтая сфера)
         Vector3 hingeWorld = transform.TransformPoint(_hingeOffset);
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(hingeWorld, 0.15f);
 
-        // 2. Вектор от петли к центру двери
         Gizmos.color = Color.cyan;
         Gizmos.DrawLine(hingeWorld, transform.position);
 
-        // 3. Стрелка, показывающая КУДА откроется дверь (зелёная = открытое положение)
         Gizmos.color = Color.green;
         Quaternion previewRotation = Quaternion.AngleAxis(_openAngle, Vector3.up);
         Vector3 previewOffset = previewRotation * (transform.position - hingeWorld);
         Vector3 previewPosition = hingeWorld + previewOffset;
         Gizmos.DrawLine(hingeWorld, previewPosition);
 
-        // Метка "OPEN" в точке, куда откроется дверь
         UnityEditor.Handles.Label(previewPosition, "OPEN →");
 
-        // 4. Зона проверки _isOpenable
         Gizmos.color = _isOpenable ? Color.green : Color.red;
         Gizmos.DrawRay(transform.position, transform.forward * _maxDistance);
     }

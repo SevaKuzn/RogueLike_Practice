@@ -73,7 +73,6 @@ public class Weapon : MonoBehaviour
     {
         if (!_player.UseArrow())
         {
-            Debug.Log("Нет стрел!");
             return;
         }
 

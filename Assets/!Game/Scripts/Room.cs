@@ -7,8 +7,6 @@ public class Room : MonoBehaviour
     [SerializeField] private GameObject doorSouth;
     [SerializeField] private GameObject doorEast;
     [SerializeField] private GameObject doorWest;
-
-    // Автоматически найденные двери в иерархии
     private List<Door> _allDoors = new List<Door>();
 
     private void Awake()
@@ -20,7 +18,6 @@ public class Room : MonoBehaviour
     {
         _allDoors.Clear();
 
-        // Находим ВСЕ компоненты Door в иерархии этой комнаты (включая вложенные)
         Door[] doors = GetComponentsInChildren<Door>(true);
         _allDoors.AddRange(doors);
 
@@ -35,7 +32,6 @@ public class Room : MonoBehaviour
         if (doorWest != null) doorWest.SetActive(west);
     }
 
-    // Блокировка ВСЕХ дверей в этой комнате
     public void LockAllDoors()
     {
         foreach (Door door in _allDoors)
@@ -45,10 +41,7 @@ public class Room : MonoBehaviour
                 door.Lock();
             }
         }
-        Debug.Log($"[Room] {gameObject.name}: все двери заблокированы ({_allDoors.Count} шт.)");
     }
-
-    // Разблокировка ВСЕХ дверей в этой комнате
     public void UnlockAllDoors()
     {
         foreach (Door door in _allDoors)
@@ -58,6 +51,5 @@ public class Room : MonoBehaviour
                 door.Unlock();
             }
         }
-        Debug.Log($"[Room] {gameObject.name}: все двери разблокированы ({_allDoors.Count} шт.)");
     }
 }

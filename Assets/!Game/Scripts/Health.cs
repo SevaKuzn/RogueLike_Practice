@@ -6,7 +6,7 @@ public class Health
 {
     private readonly float _minHealth;
     private readonly float _maxHealth;
-
+    public float CurrentHealth;
     private float _currentHealth;
     public Health(float minHealth, float maxHealth)
     {
@@ -14,6 +14,7 @@ public class Health
         _maxHealth = maxHealth;
 
         _currentHealth = maxHealth;
+        CurrentHealth = _currentHealth;
     }
 
     public void TakeDamage(float damage, out float targetHp)
@@ -22,11 +23,13 @@ public class Health
         if (_currentHealth <= damage)
         {
             _currentHealth = 0f;
+            CurrentHealth = _currentHealth;
             targetHp = 0f;
         }
         else
         {
             _currentHealth -= damage;
+            CurrentHealth = _currentHealth;
         }
         Debug.Log($"Текущее здоровье {_currentHealth}");
     }

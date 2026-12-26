@@ -129,8 +129,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   _maxDistance: 15
-  _openAngle: 90
-  _openSpeed: 3
+  _openAngle: 135
+  _openSpeed: 2
+  _hingeOffset: {x: 0.5, y: 0, z: 0}
 --- !u!1 &1088427944540728228
 GameObject:
   m_ObjectHideFlags: 0
@@ -260,8 +261,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   _maxDistance: 15
-  _openAngle: 90
-  _openSpeed: 3
+  _openAngle: 135
+  _openSpeed: 2
+  _hingeOffset: {x: 0.5, y: 0, z: 0}
 --- !u!1 &1282866485234540307
 GameObject:
   m_ObjectHideFlags: 0
@@ -280,7 +282,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &4091271441148554935
 Transform:
   m_ObjectHideFlags: 0
@@ -503,8 +505,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   _maxDistance: 15
-  _openAngle: 90
-  _openSpeed: 3
+  _openAngle: 135
+  _openSpeed: 2
+  _hingeOffset: {x: 0.5, y: 0, z: 0}
 --- !u!1 &4658482298304490868
 GameObject:
   m_ObjectHideFlags: 0
@@ -1458,8 +1461,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   _maxDistance: 15
-  _openAngle: 90
-  _openSpeed: 3
+  _openAngle: 135
+  _openSpeed: 2
+  _hingeOffset: {x: 0.5, y: 0, z: 0}
 --- !u!1 &8567173634965416232
 GameObject:
   m_ObjectHideFlags: 0

@@ -3,11 +3,9 @@ using UnityEngine.AI;
 
 public class Enemy : MonoBehaviour
 {
-    [Header("Характеристики")]
     [SerializeField] private float _maxHealth = 50f;
     [SerializeField] private float _damage = 10f;
 
-    [Header("Настройки ИИ")]
     [SerializeField] private float _moveSpeed = 3.5f;
     [SerializeField] private float _attackRange = 1.5f;
     [SerializeField] private float _attackCooldown = 1.5f;

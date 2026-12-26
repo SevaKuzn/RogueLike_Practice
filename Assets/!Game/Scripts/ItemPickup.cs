@@ -13,7 +13,6 @@ public abstract class ItemPickup : MonoBehaviour
 
     protected virtual void Update()
     {
-        // Уничтожаем предмет через определенное время
         if (Time.time - _spawnTime > _despawnTime)
         {
             Destroy(gameObject);

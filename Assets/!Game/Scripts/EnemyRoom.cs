@@ -3,17 +3,12 @@ using UnityEngine;
 
 public class EnemyRoom : MonoBehaviour
 {
-    [Header("Враги")]
     [SerializeField] private GameObject[] enemyPrefabs;
     [SerializeField] private Transform[] spawnPoints;
-
-    [Header("Активация боя")]
     [SerializeField] private Collider battleTrigger;
     [SerializeField] private float activationDistance = 5f;
-
-    [Header("Награда за победу")]
-    [SerializeField] private GameObject chestPrefab; // Префаб сундука
-    [SerializeField] private float chestSpawnHeight = 0.5f; // Высота, на которой появится сундук
+    [SerializeField] private GameObject chestPrefab;
+    [SerializeField] private float chestSpawnHeight = 0.5f;
 
     private Room _room;
     private List<GameObject> _activeEnemies = new List<GameObject>();
@@ -38,7 +33,6 @@ public class EnemyRoom : MonoBehaviour
 
     private void Update()
     {
-        // Альтернативная активация по расстоянию
         if (!_battleStarted && _playerTransform != null)
         {
             float distance = Vector3.Distance(transform.position, _playerTransform.position);
@@ -52,12 +46,9 @@ public class EnemyRoom : MonoBehaviour
 
         _activeEnemies.RemoveAll(e => e == null);
 
-        // Все враги побеждены!
         if (_activeEnemies.Count == 0)
         {
             _battleWon = true;
-            Debug.Log($"[{gameObject.name}] Все враги побеждены! Разблокируем двери и спавним сундук.");
-
             UnlockAllDoorsOnLevel();
             SpawnChest();
         }
@@ -76,7 +67,6 @@ public class EnemyRoom : MonoBehaviour
         if (_battleStarted) return;
 
         _battleStarted = true;
-        Debug.Log($"[{gameObject.name}] === БОЙ НАЧАЛСЯ! ===");
 
         LockAllDoorsOnLevel();
         SpawnEnemies();
@@ -91,33 +81,24 @@ public class EnemyRoom : MonoBehaviour
             enemy.transform.SetParent(transform);
             _activeEnemies.Add(enemy);
         }
-        Debug.Log($"[{gameObject.name}] Заспавнено врагов: {_activeEnemies.Count}");
     }
 
-    // НОВЫЙ МЕТОД: спавн сундука в центре комнаты после победы
     private void SpawnChest()
     {
         if (_chestSpawned) return;
 
         if (chestPrefab == null)
         {
-            Debug.LogWarning($"[{gameObject.name}] chestPrefab не назначен! Сундук не будет создан.");
             return;
         }
 
         _chestSpawned = true;
-
-        // Спавним сундук в центре комнаты с небольшим смещением по высоте,
-        // чтобы он не оказался внутри пола
         Vector3 spawnPos = transform.position + Vector3.up * chestSpawnHeight;
 
         GameObject chest = Instantiate(chestPrefab, spawnPos, Quaternion.identity);
         chest.name = $"Chest_{gameObject.name}";
-
-        Debug.Log($"[{gameObject.name}] Сундук с лутом появился в центре комнаты!");
     }
 
-    // Блокирует двери ВСЕХ комнат на уровне
     private void LockAllDoorsOnLevel()
     {
         Room[] allRooms = FindObjectsByType<Room>();
@@ -127,7 +108,6 @@ public class EnemyRoom : MonoBehaviour
         }
     }
 
-    // Разблокирует двери ВСЕХ комнат на уровне
     private void UnlockAllDoorsOnLevel()
     {
         Room[] allRooms = FindObjectsByType<Room>();

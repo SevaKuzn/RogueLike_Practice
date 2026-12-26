@@ -18,7 +18,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &3554970295573498568
 Transform:
   m_ObjectHideFlags: 0
@@ -688,8 +688,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   _maxDistance: 15
-  _openAngle: 90
-  _openSpeed: 3
+  _openAngle: 135
+  _openSpeed: 2
   _hingeOffset: {x: -0.5, y: 0, z: 0}
 --- !u!1 &2050793862641995119
 GameObject:
@@ -820,8 +820,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   _maxDistance: 15
-  _openAngle: 90
-  _openSpeed: 3
+  _openAngle: 135
+  _openSpeed: 2
   _hingeOffset: {x: -0.5, y: 0, z: 0}
 --- !u!1 &3595123898065223668
 GameObject:
@@ -952,8 +952,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   _maxDistance: 15
-  _openAngle: 90
-  _openSpeed: 3
+  _openAngle: 135
+  _openSpeed: 2
   _hingeOffset: {x: -0.5, y: 0, z: 0}
 --- !u!1 &4340188758548908785
 GameObject:
@@ -1065,8 +1065,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.73105067, y: 1.1199217, z: 0.81177783}
-  m_Center: {x: -0.05311671, y: -0.059960842, z: -0.07645914}
+  m_Size: {x: 0.609357, y: 1.1199217, z: 0.731039}
+  m_Center: {x: -0.05929601, y: -0.059960842, z: -0.059752416}
 --- !u!1 &5424231233053662021
 GameObject:
   m_ObjectHideFlags: 0
@@ -1223,7 +1223,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyRoom
   enemyPrefabs:
-  - {fileID: 4947581884160258492, guid: 1cbff5fa68c0fd442834e23f4b9154c8, type: 3}
+  - {fileID: 7935933685399082355, guid: 1cbff5fa68c0fd442834e23f4b9154c8, type: 3}
   spawnPoints:
   - {fileID: 8603792372854710384}
   - {fileID: 2855100436539871105}
@@ -2753,8 +2753,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   _maxDistance: 15
-  _openAngle: 90
-  _openSpeed: 3
+  _openAngle: 135
+  _openSpeed: 2
   _hingeOffset: {x: -0.5, y: 0, z: 0}
 --- !u!1 &8349322075079937766
 GameObject:
