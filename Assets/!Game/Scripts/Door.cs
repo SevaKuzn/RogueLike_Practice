@@ -101,25 +101,4 @@ public class Door : MonoBehaviour, IInteractable
             Debug.DrawRay(ray.origin, ray.direction * _maxDistance, UnityEngine.Color.red);
         }
     }
-
-    private void OnDrawGizmosSelected()
-    {
-        Vector3 hingeWorld = transform.TransformPoint(_hingeOffset);
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(hingeWorld, 0.15f);
-
-        Gizmos.color = Color.cyan;
-        Gizmos.DrawLine(hingeWorld, transform.position);
-
-        Gizmos.color = Color.green;
-        Quaternion previewRotation = Quaternion.AngleAxis(_openAngle, Vector3.up);
-        Vector3 previewOffset = previewRotation * (transform.position - hingeWorld);
-        Vector3 previewPosition = hingeWorld + previewOffset;
-        Gizmos.DrawLine(hingeWorld, previewPosition);
-
-        UnityEditor.Handles.Label(previewPosition, "OPEN →");
-
-        Gizmos.color = _isOpenable ? Color.green : Color.red;
-        Gizmos.DrawRay(transform.position, transform.forward * _maxDistance);
-    }
 }
