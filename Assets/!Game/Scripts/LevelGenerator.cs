@@ -68,7 +68,10 @@ public class LevelGenerator : MonoBehaviour
         yield return new WaitForEndOfFrame();
 
         ConfigureDoors();
-        SpawnPlayer();
+        if (!GameObject.Find("Player"))
+        {
+            SpawnPlayer();
+        }
     }
 
     private enum RoomType { Start, Normal, Enemy }
